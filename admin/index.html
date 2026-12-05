@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Leads · Michael Waddell Home Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--linen:#F5F2EC;--stone:#E3DCCF;--mist:#8FA3B5;--dusk:#5B7590;--navy:#1E2B3A;--soft:#55606B;--white:#FFFDF9;--hot:#9B3B2E;--warm:#9A6A1F;--ok:#2F6B4F;
+--ink:#1E2B3A;--panel:#FFFDF9;--hairline:#E3DCCF;--steel:#55606B;--verdant:#1E2B3A;--porcelain:#F5F2EC;--display:"Instrument Serif",Georgia,serif;--mono:ui-monospace,Menlo,monospace;
+--serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--linen);color:var(--navy);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--stone)}
+.top h1{font-family:var(--serif);font-weight:400;font-size:24px}
+.top small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-family:var(--sans)}
+.top .r{display:flex;gap:14px;font-size:12px;color:var(--soft)}
+.top .r button{text-decoration:underline;text-underline-offset:3px;color:var(--soft);font-size:12px}
+.tabs{display:flex;gap:22px;margin:16px 0 8px;border-bottom:1px solid var(--stone)}
+.tabs button{padding:10px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--navy);border-color:var(--navy);font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--stone);background:var(--white);margin:16px 0}
+.tile{padding:14px;border-left:1px solid var(--stone);text-align:left}
+.tile:first-child{border-left:0}
+.tile b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.tile span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.tile:nth-child(3){border-left:0}.tile:nth-child(n+3){border-top:1px solid var(--stone)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{border:1px solid var(--stone);padding:6px 12px;border-radius:20px;font-size:12.5px;background:var(--white)}
+.chip.on{background:var(--navy);color:var(--linen);border-color:var(--navy)}
+.search{width:100%;background:var(--white);border:1px solid var(--stone);padding:12px 14px;font:inherit;margin-bottom:12px;border-radius:2px}
+.list{border-top:1px solid var(--navy)}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 4px;border-bottom:1px solid var(--stone);text-align:left;width:100%}
+.row:hover{background:rgba(255,253,249,.7)}
+.row .nm{font-family:var(--serif);font-size:22px;line-height:1.1}
+.row .sub{font-size:13px;color:var(--soft)}
+.row .when{font-size:12px;color:var(--soft);text-align:right}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-right:4px;border:1px solid var(--stone);background:var(--white);font-weight:500}
+.tag.Hot{color:var(--hot);border-color:#E8C9C2;background:#FBF1EE}
+.tag.Warm{color:var(--warm);border-color:#EADBBF;background:#FBF5EA}
+.tag.Nurture{color:var(--dusk)}
+.tag.Double{color:var(--navy);border-color:var(--navy)}
+.tag.agent{color:#fff;background:var(--hot);border-color:var(--hot)}
+.warn{background:#FBF1EE;border:1px solid #E8C9C2;color:var(--hot);padding:12px 14px;font-size:13.5px;line-height:1.5;margin-top:14px}
+.tag.done{color:var(--ok);border-color:#C6DCCF;background:#EEF6F1}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+.sheet{position:fixed;inset:0;background:rgba(30,43,58,.35);display:none;z-index:30}
+.sheet.open{display:block}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--linen);overflow:auto;padding:20px 20px 60px;border-left:1px solid var(--stone)}
+.panel .x{float:right;font-size:13px;color:var(--soft);text-decoration:underline}
+.panel h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin-top:8px}
+.panel h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dusk);font-weight:500;margin:26px 0 10px}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.cbtn{display:block;text-align:center;background:var(--navy);color:var(--linen);padding:12px 8px;text-decoration:none;font-size:13.5px;font-weight:500;border-radius:2px}
+.cbtn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.kv{border-top:1px solid var(--navy)}
+.kv div{display:grid;grid-template-columns:42% 58%;gap:10px;padding:10px 0;border-bottom:1px solid var(--stone);font-size:14px}
+.kv div span:first-child{color:var(--soft)}
+.msg{background:var(--white);border:1px solid var(--stone);padding:14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+.mrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.mrow a,.mrow button{border:1px solid var(--stone);background:var(--white);padding:8px 12px;font-size:13px;text-decoration:none;border-radius:2px}
+.journey{list-style:none;border-top:1px solid var(--navy)}
+.journey li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--stone);font-size:14px}
+.journey li.no{color:#9AA3AB}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.act{border:1px solid var(--navy);padding:10px 14px;font-size:13.5px;border-radius:2px;background:var(--white)}
+.act.on{background:var(--navy);color:var(--linen)}
+.via{display:flex;gap:14px;margin-top:10px;font-size:13.5px}
+.via label{display:flex;gap:6px;align-items:center}
+textarea{width:100%;min-height:90px;background:var(--white);border:1px solid var(--stone);padding:12px;font:inherit;border-radius:2px}
+.del{margin-top:30px;color:var(--hot);font-size:13px;text-decoration:underline}
+.login{max-width:380px;margin:12vh auto 0;padding:0 20px;text-align:center}
+.login h1{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05}
+.login p{color:var(--soft);margin:10px 0 20px}
+.login input{width:100%;text-align:center;font-size:22px;letter-spacing:.3em;padding:14px;border:1px solid var(--stone);background:var(--white);border-radius:2px}
+.login button{width:100%;margin-top:12px;background:var(--navy);color:var(--linen);padding:15px;font-weight:500;border-radius:2px}
+.err{color:var(--hot);font-size:13.5px;margin-top:10px;min-height:20px}
+.hint{font-size:12.5px;color:var(--soft);margin-top:6px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/data.js"></script>
+<script src="/assets/xplr/xplr-funnel.js"></script>
+<script>
+(function(){
+"use strict";
+const D = window.WB, A = D.agent;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const root = document.getElementById("root");
+let pin = sessionStorage.getItem("wb-pin") || "", leads = [], view = { tab: "leads", filter: "all", q: "" }, open = null, delArm = false;
+try { localStorage.setItem("xplr-notrack", "1"); } catch (e) {}
+
+async function api(body){
+  const r = await fetch("/.netlify/functions/leads", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(Object.assign({ pin }, body || {})) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Something went wrong"); return j;
+}
+const firstName = n => String(n || "").trim().split(/\s+/)[0] || "there";
+const areaName = id => (D.areas.find(a => a.id === id) || {}).name || "";
+const ago = iso => { const m = (Date.now() - new Date(iso)) / 6e4; if (m < 60) return Math.max(1, Math.round(m)) + " min ago"; if (m < 1440) return Math.round(m / 60) + " h ago"; const d = Math.round(m / 1440); return d < 14 ? d + " d ago" : new Date(iso).toLocaleDateString("en-CA", { month:"short", day:"numeric" }); };
+const pathLabel = p => ({ buy:"Buying", sell:"Selling", both:"Selling and buying" })[p] || p;
+const tagsOf = l => (l.tags && l.tags.length ? l.tags : ["Nurture"]);
+const signed = l => l.agent === "signed";
+const tagCls = t => t === "Has an agent" ? "agent" : t;
+
+function followUp(l){
+  const n = firstName(l.name), r = l.result || {}, a1 = areaName((r.areas || [])[0]);
+  const hot = tagsOf(l).includes("Hot"), nurture = tagsOf(l).includes("Nurture");
+  if (l.path === "sell") return { first: `Hey ${n}, it's Michael Waddell. Thanks for doing the Home Blueprint. I'd love to pull the recent sales near you so you've got a real number to work with. When's a good time for a quick call this week?`,
+    second: `Perfect. I'll put the comparables together for your street. Does ${hot ? "tomorrow or the day after" : "later this week"} work for 15 minutes?` };
+  if (l.path === "both") return { first: `Hey ${n}, it's Michael Waddell. I saw your move plan come through. Lining up the sale and the next purchase is my favourite part of this job. Got 10 minutes this week to map out the dates?`,
+    second: `Great. First thing I'll do is get you a real number on your current place, then we'll look at what that means for the next one. What time works?` };
+  if (nurture) return { first: `Hey ${n}, it's Michael Waddell. Thanks for doing the Home Blueprint. No rush at all on your end. ${a1 ? `I'll keep an eye on ${a1} and ` : "I'll "}send you anything worth a look. What would make a place a yes for you?`,
+    second: `Love it. I'll set you up so you see the right homes the day they list. Any time you want to talk numbers, I'm a text away.` };
+  return { first: `Hey ${n}, it's Michael Waddell. I saw your Home Blueprint come through. ${a1 ? `${a1} is a great place to start for what you described. ` : ""}Do you have 10 minutes this week to talk through the money side and what's out there right now?`,
+    second: `Great. On the call we'll cover pre-approval, what you'd actually pay each month, and the homes that fit. What time works best?` };
+}
+const smsHref = (phone, body) => `sms:${String(phone || "").replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(body)}`;
+const mailHref = (email, body) => `mailto:${email}?subject=${encodeURIComponent("Your Home Blueprint")}&body=${encodeURIComponent(body + "\n\nMichael Waddell\nREAL Broker\n780-906-5634")}`;
+
+/* ---------- login ---------- */
+function login(err){
+  root.innerHTML = `<div class="login"><h1>Your leads</h1><p>Michael Waddell · Home Blueprint</p>
+    <form id="lf"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN"><button>Sign in</button><p class="err">${esc(err || "")}</p></form></div>`;
+  document.getElementById("lf").onsubmit = async e => { e.preventDefault(); pin = document.getElementById("pin").value.trim(); try { await load(); sessionStorage.setItem("wb-pin", pin); } catch (x) { pin = ""; login(x.message); } };
+  document.getElementById("pin").focus();
+}
+async function load(){ const j = await api(); leads = j.leads || []; draw(); }
+
+/* ---------- main ---------- */
+function filtered(){
+  return leads.filter(l => {
+    const t = tagsOf(l), f = view.filter;
+    if (f === "follow" && (l.followed_at || l.booked_at || signed(l))) return false;
+    if (f === "booked" && !l.booked_at) return false;
+    if (f === "agent" && !signed(l)) return false;
+    if (["Hot","Warm","Nurture","Double","Relocator"].includes(f) && !t.includes(f)) return false;
+    if (["buy","sell","both"].includes(f) && l.path !== f) return false;
+    if (view.q) { const s = (l.name + " " + (l.phone || "") + " " + (l.email || "")).toLowerCase(); if (!s.includes(view.q.toLowerCase())) return false; }
+    return true;
+  });
+}
+function draw(){
+  const week = leads.filter(l => Date.now() - new Date(l.created_at) < 7 * 864e5).length;
+  const hot = leads.filter(l => tagsOf(l).includes("Hot")).length;
+  const need = leads.filter(l => !l.followed_at && !l.booked_at && !signed(l)).length;
+  const booked = leads.filter(l => l.booked_at).length;
+  const chips = [["all","All"],["follow","Need a follow-up"],["agent","Has an agent"],["Hot","Hot"],["Warm","Warm"],["Nurture","Nurture"],["Double","Selling and buying"],["Relocator","Relocators"],["booked","Booked"],["buy","Buyers"],["sell","Sellers"]];
+  const list = filtered();
+  root.innerHTML = `<div class="wrap">
+    <div class="top"><h1><small>Michael Waddell · REAL Broker</small>Home Blueprint leads</h1><div class="r"><button id="csv">Export CSV</button><button id="out">Sign out</button></div></div>
+    <div class="tabs"><button data-t="leads" class="${view.tab === "leads" ? "on" : ""}">Leads</button><button data-t="funnel" class="${view.tab === "funnel" ? "on" : ""}">Funnel</button></div>
+    <div id="tab-leads" ${view.tab === "leads" ? "" : "hidden"}>
+      <div class="tiles">
+        <button class="tile" data-f="all"><b>${week}</b><span>New this week</span></button>
+        <button class="tile" data-f="Hot"><b>${hot}</b><span>Hot</span></button>
+        <button class="tile" data-f="follow"><b>${need}</b><span>Need a follow-up</span></button>
+        <button class="tile" data-f="booked"><b>${booked}</b><span>Booked</span></button>
+      </div>
+      <div class="chips">${chips.map(c => `<button class="chip ${view.filter === c[0] ? "on" : ""}" data-f="${c[0]}">${c[1]}</button>`).join("")}</div>
+      <input class="search" id="q" placeholder="Search a name, phone or email" value="${esc(view.q)}">
+      <div class="list">${list.length ? list.map(l => {
+        const r = l.result || {}, a1 = areaName((r.areas || [])[0]);
+        const sub = [pathLabel(l.path), r.style ? r.style.title : "", a1, r.score ? `Readiness ${r.score.n}/100` : ""].filter(Boolean).join(" · ");
+        return `<button class="row" data-id="${esc(l.id)}"><div><div class="nm">${esc(l.name)}</div><div class="sub">${esc(sub)}</div>
+          <div style="margin-top:6px">${tagsOf(l).map(t => `<span class="tag ${esc(tagCls(t))}">${esc(t)}</span>`).join("")}${l.booked_at ? `<span class="tag done">Booked</span>` : l.followed_at ? `<span class="tag done">Followed up</span>` : ""}</div></div>
+          <div class="when">${ago(l.created_at)}</div></button>`; }).join("") : `<p class="empty">No leads here yet.</p>`}</div>
+    </div>
+    <div id="tab-funnel" ${view.tab === "funnel" ? "" : "hidden"}><div id="fn"></div></div>
+  </div>
+  <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>`;
+  root.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { view.tab = b.dataset.t; draw(); });
+  root.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { view.filter = b.dataset.f; view.tab = "leads"; draw(); });
+  root.querySelectorAll(".row").forEach(b => b.onclick = () => sheet(b.dataset.id));
+  const q = document.getElementById("q"); q.oninput = () => { view.q = q.value; const pos = q.selectionStart; draw(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos, pos); };
+  document.getElementById("out").onclick = () => { sessionStorage.removeItem("wb-pin"); pin = ""; login(); };
+  document.getElementById("csv").onclick = csv;
+  document.getElementById("sheet").onclick = e => { if (e.target.id === "sheet") closeSheet(); };
+  if (view.tab === "funnel") funnel();
+  if (open) sheet(open);
+}
+
+/* ---------- lead sheet ---------- */
+function closeSheet(){ open = null; delArm = false; document.getElementById("sheet").classList.remove("open"); }
+function sheet(id){
+  const l = leads.find(x => x.id === id); if (!l) return; open = id;
+  const r = l.result || {}, ev = l.events || {}, fu = followUp(l), t = tagsOf(l);
+  const areas = (r.areas || []).map(areaName).filter(Boolean);
+  const lender = { pre:"Pre-approved", talking:"Talking to a lender", not:"Not yet", cash:"Paying cash" }[l.lender] || "Didn't say";
+  const sections = l.path === "sell" ? ["Readiness score","First moves","Pricing","Their worry","Reviews","Next step"]
+    : l.path === "both" ? ["Sell or buy first","Readiness score","First moves","Next home","Areas","Listings","Reviews","Next step"]
+    : ["Home style","Areas","New to Edmonton or checks","Checks","Listings","Reviews","Next step"];
+  const J = [["Booked a call (tapped)", ev.book_click],["Asked for an evaluation", ev.eval_click],["Tapped Call", ev.call_click],["Tapped Text", ev.text_click],["Tapped Email", ev.email_click],["Opened a listing", ev.listing_click],["Opened the search", ev.search_click]];
+  const p = document.getElementById("panel");
+  p.innerHTML = `<button class="x" id="x">Close</button>
+    <div style="margin-top:6px">${t.map(x => `<span class="tag ${esc(tagCls(x))}">${esc(x)}</span>`).join("")}</div>
+    <h2>${esc(l.name)}</h2>
+    <p style="color:var(--soft);font-size:13.5px;margin-top:4px">${esc(pathLabel(l.path))} · ${new Date(l.created_at).toLocaleString("en-CA", { dateStyle:"medium", timeStyle:"short" })}${l.source ? " · from " + esc(l.source) : ""}</p>
+    ${signed(l) ? `<div class="warn"><b>Signed with another realtor.</b> Don't reach out. Alberta rules treat contacting someone under a written agreement with another brokerage as improper solicitation. If they contact you, you can talk, but you can't take them on while that agreement is in place.</div>` : ""}
+    ${l.agent === "talking" ? `<div class="warn" style="background:#FBF5EA;border-color:#EADBBF;color:var(--warm)">They've talked to another realtor but haven't signed anything. Confirm that when you reach out.</div>` : ""}
+    <div class="contact" ${signed(l) ? "hidden" : ""}>
+      ${l.phone ? `<a class="cbtn" href="tel:${esc(l.phone.replace(/[^\d+]/g, ""))}">Call</a><a class="cbtn" href="${smsHref(l.phone, fu.first)}">Text</a>` : ""}
+      ${l.email ? `<a class="cbtn ${l.phone ? "ghost" : ""}" href="${mailHref(l.email, fu.first)}">Email</a>` : ""}
+    </div>
+    <div class="kv" style="margin-top:14px">
+      ${l.phone ? `<div><span>Phone</span><span>${esc(l.phone)}</span></div>` : ""}${l.email ? `<div><span>Email</span><span>${esc(l.email)}</span></div>` : ""}
+      <div><span>Working with a realtor</span><span>${esc({ no:"No", talking:"Talked to one, nothing signed", signed:"Signed with another realtor" }[l.agent] || "Didn't say")}</span></div>
+      ${l.path !== "sell" ? `<div><span>Mortgage</span><span>${esc(lender)}</span></div>` : ""}
+    </div>
+
+    <div ${signed(l) ? "hidden" : ""}><h3>First message</h3><div class="msg" id="m1">${esc(fu.first)}</div>
+    <div class="mrow"><button data-copy="m1">Copy</button>${l.phone ? `<a href="${smsHref(l.phone, fu.first)}">Text it</a>` : ""}${l.email ? `<a href="${mailHref(l.email, fu.first)}">Email it</a>` : ""}</div>
+    <h3>When they reply</h3><div class="msg" id="m2">${esc(fu.second)}</div>
+    <div class="mrow"><button data-copy="m2">Copy</button></div></div>
+
+    <h3>Where it's at</h3>
+    <div class="acts">
+      <button class="act ${l.followed_at ? "on" : ""}" id="fol">${l.followed_at ? "Followed up ✓" : "Mark followed up"}</button>
+      <button class="act ${l.booked_at ? "on" : ""}" id="bok">${l.booked_at ? "Booked ✓" : "Mark booked"}</button>
+      <button class="act ${l.closed_at ? "on" : ""}" id="cls">${l.closed_at ? "Client ✓" : "Mark as client"}</button>
+    </div>
+    <div class="via">How did you reach them? ${["text","call","email"].map(v => `<label><input type="checkbox" data-via="${v}" ${(l.followed_via || []).includes(v) ? "checked" : ""}> ${v[0].toUpperCase() + v.slice(1)}</label>`).join("")}</div>
+
+    <h3>What they did</h3>
+    <ul class="journey">${J.map(j => `<li class="${j[1] ? "" : "no"}"><span>${j[0]}</span><span>${j[1] ? ago(j[1]) : "No"}</span></li>`).join("")}
+      <li><span>Furthest they read</span><span>${l.furthest ? esc(sections[l.furthest.i - 1] || "Section " + l.furthest.i) + ` (${l.furthest.i} of ${sections.length})` : "Not tracked yet"}</span></li></ul>
+
+    <h3>Their result</h3>
+    <div class="kv">
+      ${r.plan ? `<div><span>Plan</span><span>${esc(r.plan)}</span></div>` : ""}
+      ${r.score ? `<div><span>Readiness</span><span>${r.score.n}/100 · ${esc(r.score.label)}</span></div>` : ""}
+      ${r.style ? `<div><span>Home style</span><span>${esc(r.style.title)}</span></div>` : ""}
+      ${areas.length ? `<div><span>Areas shown</span><span>${esc(areas.join(", "))}</span></div>` : ""}
+      ${r.listings && r.listings.length ? `<div><span>Your listings shown</span><span>${esc(r.listings.join(", "))}</span></div>` : ""}
+    </div>
+
+    <h3>Their answers</h3>
+    <div class="kv">${(l.answers || []).map(a => `<div><span>${esc(a.q)}</span><span>${esc(a.a)}</span></div>`).join("")}</div>
+
+    <h3>Notes</h3><textarea id="note" placeholder="Anything worth remembering">${esc(l.note || "")}</textarea>
+    <div class="mrow"><button id="saveNote">Save note</button><span class="hint" id="nh"></span></div>
+    <button class="del" id="del">Delete this lead</button>`;
+  document.getElementById("sheet").classList.add("open");
+  document.getElementById("x").onclick = closeSheet;
+  p.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Select and copy"; } });
+  const upd = async (body) => { try { const j = await api(Object.assign({ id }, body)); const k = leads.findIndex(x => x.id === id); if (j.lead) leads[k] = j.lead; else if (j.deleted) leads.splice(k, 1); draw(); } catch (e) { alertBox(e.message); } };
+  const via = () => [...p.querySelectorAll("[data-via]:checked")].map(i => i.dataset.via);
+  document.getElementById("fol").onclick = () => upd({ action:"followed", on: !l.followed_at, via: via() });
+  p.querySelectorAll("[data-via]").forEach(i => i.onchange = () => upd({ action:"followed", on: true, via: via() }));
+  document.getElementById("bok").onclick = () => upd({ action:"booked", on: !l.booked_at });
+  document.getElementById("cls").onclick = () => upd({ action:"closed", on: !l.closed_at });
+  document.getElementById("saveNote").onclick = async () => { await upd({ action:"note", text: document.getElementById("note").value }); const h = document.getElementById("nh"); if (h) h.textContent = "Saved"; };
+  document.getElementById("del").onclick = e => { if (!delArm) { delArm = true; e.target.textContent = "Tap again to delete for good"; return; } delArm = false; open = null; upd({ action:"delete" }); };
+}
+function alertBox(m){ const p = document.getElementById("panel"); if (p) { const d = document.createElement("p"); d.className = "err"; d.textContent = m; p.prepend(d); } }
+
+/* ---------- CSV ---------- */
+function csv(){
+  const cols = ["created_at","name","phone","email","path","tags","lender","style","areas","readiness","followed_at","booked_at","closed_at","source","note"];
+  const rows = filtered().map(l => { const r = l.result || {}; return [l.created_at, l.name, l.phone, l.email, l.path, tagsOf(l).join(" "), l.lender, r.style && r.style.title, (r.areas || []).map(areaName).join("; "), r.score && r.score.n, l.followed_at, l.booked_at, l.closed_at, l.source, l.note]; });
+  const s = [cols].concat(rows).map(r => r.map(v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s], { type:"text/csv" })); a.download = "waddell-blueprint-leads.csv"; a.click();
+}
+
+/* ---------- funnel ---------- */
+function funnel(){
+  if (!window.XPLRFunnel) return;
+  const qs = []; for (let n = 1; n <= 13; n++) qs.push({ q: n, label: n === 1 ? "Picked buying, selling or both" : "Answered question " + n });
+  XPLRFunnel.mount(document.getElementById("fn"), {
+    pin: () => pin,
+    steps: [{ e:"land", label:"Opened the page", group:"Arrive" }, { e:"start", label:"Tapped Show me where to start" }].concat(qs).concat([
+      { e:"gate_view", label:"Saw the contact form", group:"Contact" }, { e:"gate_submit", label:"Left their details" },
+      { e:"results_view", label:"Saw their plan", group:"Result" }, { e:"r_handoff", label:"Scrolled to the next-step box" }]),
+    tiles: [{ label:"Visits", step:"land" }, { label:"Started", step:"start", of:"land" }, { label:"Leads", step:"gate_submit", of:"land" }, { label:"Tapped to reach Michael", step:"book_click", of:"gate_submit" }],
+    engagement: { title:"On the result page", base:"results_view", items:[["Book a call","book_click"],["Request evaluation","eval_click"],["Call","call_click"],["Text","text_click"],["Email","email_click"],["Opened a listing","listing_click"],["Opened the search","search_click"]] },
+    breakdowns: [
+      { title:"By source", key:"src", cols:[["Visits","land"],["Leads","gate_submit"]], rate:["Lead rate","gate_submit","land"] },
+      { title:"By path", key:"p.path", label: v => ({ buy:"Buying", sell:"Selling", both:"Both" })[v] || v, cols:[["Started","path"],["Leads","gate_submit"]], rate:["Lead rate","gate_submit","path"] }
+    ],
+    note: "Counts are anonymous visits. Your own visits stop counting once you sign in here."
+  });
+}
+
+if (pin) load().catch(e => { pin = ""; sessionStorage.removeItem("wb-pin"); login(e.message); }); else login();
+})();
+</script>
+</body>
+</html>

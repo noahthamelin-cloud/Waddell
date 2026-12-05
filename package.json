@@ -1,0 +1,6 @@
+{
+  "name": "waddell-home-blueprint",
+  "private": true,
+  "description": "Michael Waddell · Edmonton Home Blueprint (XPLR Systems realtor lead engine)",
+  "dependencies": { "@netlify/blobs": "^8.0.0" }
+}
